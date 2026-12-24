@@ -25,6 +25,7 @@ on:
           - macos-15-intel
           - macos-latest
           - game-roblox-mac
+          - game-samp
           - game-cxw-26.3
           - minecraft-1.21.11
           - minecraft-1.21.10
@@ -46,9 +47,9 @@ on:
           - minecraft-1.12.2
           - minecraft-1.8.9
       customUsername:
-        description: 'Username Akses (Opsional - Default: bongx)'
+        description: 'Username Akses (Opsional - Default: thyocloud)'
         required: false
-        default: 'bongx'
+        default: 'thyocloud'
       customPassword:
         description: 'Password Kustom (Opsional - Kosongkan untuk Acak Otomatis)'
         required: false
@@ -64,7 +65,7 @@ jobs:
         if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2022', 'windows') }}
         shell: pwsh
         env:
-          USER: ${{ github.event.inputs.customUsername || 'bongx' }}
+          USER: ${{ github.event.inputs.customUsername || 'thyocloud' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
           OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2022' }}
@@ -104,7 +105,7 @@ jobs:
         if: ${{ !startsWith(github.event.inputs.osChoice || 'windows-2022', 'game-roblox') && (startsWith(github.event.inputs.osChoice || 'windows-2022', 'ubuntu') || (github.event.inputs.osChoice || 'windows-2022') == 'tiny11' || startsWith(github.event.inputs.osChoice || 'windows-2022', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'windows-2022', 'game-')) }}
         shell: bash
         env:
-          USER: ${{ github.event.inputs.customUsername || 'bongx' }}
+          USER: ${{ github.event.inputs.customUsername || 'thyocloud' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
           OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2022' }}
@@ -135,7 +136,7 @@ jobs:
         if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2022', 'macos') || startsWith(github.event.inputs.osChoice || 'windows-2022', 'game-roblox') }}
         shell: bash
         env:
-          USER: ${{ github.event.inputs.customUsername || 'bongx' }}
+          USER: ${{ github.event.inputs.customUsername || 'thyocloud' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
           OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2022' }}
